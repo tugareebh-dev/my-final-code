@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divya VIP New Year 2026 🎇</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{overflow-x:hidden;background:radial-gradient(circle,#0b0033,#1a004d);color:#fff;scroll-behavior:smooth;}
+section{min-height:100vh;padding:50px;text-align:center;position:relative;}
+h1{font-family:'Great Vibes',cursive;color:#ffd700;font-size:4rem;text-shadow:0 0 40px gold;}
+h2{color:#00f5ff;margin:20px 0;font-size:2.5rem;text-shadow:0 0 25px #00f5ff;}
+p{margin:20px auto;line-height:1.8;font-size:1.2rem;max-width:90%;color:#cce7ff;}
+button{margin:15px;padding:12px 25px;font-size:1.1rem;border:none;border-radius:12px;background:linear-gradient(45deg,#00f5ff,#ffd700);color:#000;font-weight:bold;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.05);box-shadow:0 0 25px #ffd700;}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;}
+#countdown{display:flex;justify-content:center;gap:15px;margin-top:25px;}
+#countdown div{background:rgba(255,255,255,0.08);padding:15px 20px;border-radius:18px;box-shadow:0 0 25px #00bfff;}
+#countdown span{font-size:2rem;color:#00f5ff;font-weight:bold;display:block;}
+.floatingDivya{text-transform:uppercase;font-weight:bold;font-size:2.5rem;color:gold;position:absolute;animation:floatDivya 8s linear infinite;pointer-events:none;}
+@keyframes floatDivya{0%{top:100%;left:10%;transform:rotate(0deg);}25%{top:30%;left:50%;transform:rotate(15deg);}50%{top:50%;left:70%;transform:rotate(-15deg);}75%{top:20%;left:30%;transform:rotate(10deg);}100%{top:100%;left:10%;transform:rotate(0deg);}}
+.gallery-3d{perspective:1200px;display:flex;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+.gallery-3d img{width:250px;height:200px;margin:15px;border-radius:15px;box-shadow:0 0 25px #ffd700;transition:transform 0.5s;cursor:pointer;}
+.gallery-3d img:hover{transform:rotateY(25deg) rotateX(10deg) scale(1.1);}
+.quiz-card{background:rgba(255,255,255,0.05);padding:25px;border-radius:20px;margin:20px auto;max-width:600px;box-shadow:0 0 25px gold;}
+.quiz-option{margin:10px;padding:10px 15px;border-radius:12px;background:linear-gradient(45deg,#ffd700,#00f5ff);color:#000;font-weight:bold;cursor:pointer;transition:0.3s;}
+.quiz-option:hover{transform:scale(1.05);box-shadow:0 0 25px #ffd700;}
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,50,0.95);color:#fff;padding:25px 40px;border-radius:20px;box-shadow:0 0 30px #ffd700;font-size:1.2rem;display:none;z-index:10;text-align:center;}
+.closePopup{margin-top:15px;padding:5px 15px;background:#00f5ff;border:none;border-radius:10px;cursor:pointer;color:#000;font-weight:bold;}
+.clock{font-size:2rem;margin-top:15px;color:#ffb6c1;text-shadow:0 0 15px #ffb6c1;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- Sections -->
+<section id="intro">
+<h1>🎆 Happy New Year 2026, Divya ❤️</h1>
+<h2>Welcome to Our VIP Immersive Experience ✨</h2>
+<p>Divya 💖, this year I wish to fill your life with endless joy, love, and unforgettable memories 🌹💫. Every heartbeat whispers your name, every moment shines with your smile 💌✨.</p>
+<button id="startQuizBtn">Start Quiz 🎮</button>
+</section>
+
+<section id="quiz">
+<h2>💌 Fun Couple Quiz 💖</h2>
+<div class="quiz-card" id="quizCard">
+<p id="quizQuestion">💖 When did we first start talking online? ✨</p>
+<div class="quiz-option">January 5</div>
+<div class="quiz-option">February 14</div>
+<div class="quiz-option">March 3</div>
+</div>
+<button id="surpriseBtn">🎁 Reveal Surprise</button>
+</section>
+
+<section id="love1">
+<h2>💌 Poetic Love Letter 1</h2>
+<p>Divya ❤️, your presence paints my world with colors brighter than the sun 🌞✨. Every message, every smile, every thought of you fills me with joy 💖🌹. I dream of our 2026 together, hand in hand, heart with heart 💫💌.</p>
+</section>
+
+<section id="gallery1">
+<h2>Our 3D Memories 📸</h2>
+<div class="gallery-3d" id="galleryContainer1"></div>
+<input type="file" id="imageInput1" multiple accept="image/*" style="margin-top:20px;">
+<p>Select images to add to the 3D gallery. Click on them for magical particle effects! 🎉✨</p>
+</section>
+
+<section id="calendarSection">
+<h2>📅 Full-Year Calendar + Real-Time Clock ⏰</h2>
+<div class="clock" id="realClock"></div>
+</section>
+
+<section id="countdownSection">
+<h2>Countdown to 2026 🎇</h2>
+<div id="countdown">
+<div><span id="d">00</span>Days</div>
+<div><span id="h">00</span>Hours</div>
+<div><span id="m">00</span>Min</div>
+<div><span id="s">00</span>Sec</div>
+</div>
+</section>
+
+<!-- Popup -->
+<div class="popup" id="popupMsg">
+<p>💖 Divya, you are my forever inspiration ✨</p>
+<button class="closePopup" onclick="closePopup()">Close</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script>
+// Canvas particles
+const canvas=document.getElementById("c"), ctx=canvas.getContext("2d");
+canvas.width=innerWidth; canvas.height=innerHeight;
+let particles=[];
+function createParticle(x,y){const angle=Math.random()*Math.PI*2;const speed=Math.random()*5;particles.push({x,y,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,life:150,color:`hsl(${Math.random()*360},100%,70%)`,radius:3});}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.x+=p.dx;p.y+=p.dy;p.life--;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();if(p.life<=0) particles.splice(i,1);});requestAnimationFrame(animate);}
+animate();
+
+// Floating Divya
+function createFloatingDivya(){const div=document.createElement('div');div.className='floatingDivya';div.innerText='Divya ❤️';div.style.left=Math.random()*90+'%';div.style.top=Math.random()*80+'%';document.body.appendChild(div);setTimeout(()=>{div.remove();},8000);}
+setInterval(createFloatingDivya,1200);
+
+// Quiz interactions
+document.querySelectorAll('.quiz-option').forEach(opt=>{opt.addEventListener('click',()=>{for(let j=0;j<20;j++) createParticle(Math.random()*canvas.width,Math.random()*canvas.height);document.getElementById('popupMsg').style.display='block';})});
+document.getElementById("surpriseBtn").addEventListener("click",()=>{for(let j=0;j<50;j++) createParticle(Math.random()*canvas.width,Math.random()*canvas.height);document.getElementById('popupMsg').style.display='block';});
+function closePopup(){document.getElementById('popupMsg').style.display='none';}
+
+// Real-time clock
+function updateClock(){const now=new Date();document.getElementById("realClock").innerText=now.toLocaleString();}
+setInterval(updateClock,1000);
+
+// 3D Gallery Upload
+function setupGallery(inputId, containerId){
+  const galleryContainer = document.getElementById(containerId);
+  const imageInput = document.getElementById(inputId);
+  imageInput.addEventListener("change", (e) => {
+    const files = e.target.files;
+    for(let i=0; i<files.length; i++){
+      const reader = new FileReader();
+      reader.onload = function(event){
+        const img = document.createElement("img");
+        img.src = event.target.result;
+        img.addEventListener('click',()=>{
+          for(let j=0;j<30;j++) createParticle(Math.random()*canvas.width,Math.random()*canvas.height);
+          const popup = document.getElementById('popupMsg');
+          popup.querySelector('p').innerText = "💖 Memory clicked! Love you Divya 💖";
+          popup.style.display = "block";
+        });
+        galleryContainer.appendChild(img);
+      };
+      reader.readAsDataURL(files[i]);
+    }
+  });
+}
+setupGallery("imageInput1","galleryContainer1");
+
+// Countdown
+const target=new Date("January 1, 2026 00:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const gap=target-now;
+if(gap<0) return;
+document.getElementById("d").innerText=Math.floor(gap/(1000*60*60*24));
+document.getElementById("h").innerText=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+document.getElementById("m").innerText=Math.floor((gap%(1000*60*60))/(1000*60));
+document.getElementById("s").innerText=Math.floor((gap%(1000*60))/1000);
+},1000);
+</script>
+</body>
+</html>
